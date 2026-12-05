@@ -3,7 +3,9 @@ import { getCollection, render } from 'astro:content';
 import BookPreview from '@/components/BookPreview.astro';
 
 const books = await getCollection('book');
-const recentBooks = books.toSorted((a, b) => b.data.year - a.data.year).slice(0, 2);
+const recentBooks = books
+    .toSorted((a, b) => b.data.year - a.data.year || b.id.localeCompare(a.id, undefined, { numeric: true }))
+    .slice(0, 2);
 ---
 
 <section id="hero">
